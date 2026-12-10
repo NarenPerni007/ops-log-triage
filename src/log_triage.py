@@ -47,6 +47,17 @@ RULES = [
         ],
     },
     {
+        "pattern": r"ImagePullBackOff|ErrImagePull|Failed to pull image|manifest unknown|pull access denied",
+        "severity": "high",
+        "likely_cause": "Kubernetes cannot pull the container image for the pod.",
+        "next_steps": [
+            "Read the pod events with kubectl describe pod for the exact pull error.",
+            "Check the image name and tag in the deployment against what exists in the registry.",
+            "Confirm the imagePullSecret exists in the pod namespace, not just in another one.",
+            "Check registry rate limits and node egress to the registry if the tag and secret look right.",
+        ],
+    },
+    {
         "pattern": r"CrashLoopBackOff|Back-off restarting failed container",
         "severity": "high",
         "likely_cause": "Container keeps crashing on start.",

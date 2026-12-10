@@ -29,7 +29,7 @@ Response:
 ## How it works
 
 - **With `LLM_API_KEY` set**, it asks a language model for a triage summary and marks `ai_used: true`.
-- **Without a key, or if the model call fails**, it falls back to rule-based matching on common failure signatures: OOM, CrashLoopBackOff, connection refused, timeouts, 5xx, disk full, permission errors, DNS.
+- **Without a key, or if the model call fails**, it falls back to rule-based matching on common failure signatures: OOM, image pull failures (ImagePullBackOff, ErrImagePull), CrashLoopBackOff, connection refused, timeouts, 5xx, disk full, permission errors, DNS.
 - The fallback is the point. The service is useful with no model at all.
 
 ## Limits

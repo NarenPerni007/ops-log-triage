@@ -14,6 +14,11 @@ class TestRuleBasedTriage(unittest.TestCase):
         self.assertIn("memory", result["likely_cause"].lower())
         self.assertFalse(result["ai_used"])
 
+    def test_image_pull_matches(self):
+        result = rule_based_triage("pod in ImagePullBackOff, ErrImagePull: Failed to pull image")
+        self.assertEqual(result["severity"], "high")
+        self.assertIn("cannot pull", result["likely_cause"])
+
     def test_connection_refused_matches(self):
         result = rule_based_triage("dial tcp 10.0.0.5:5432: connect: connection refused")
         self.assertEqual(result["severity"], "high")
